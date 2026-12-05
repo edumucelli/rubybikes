@@ -2,7 +2,7 @@ RubyBikes is distributed under the GNU Affero General Public License version 3.
 
 The provider implementations, catalog, geographic resources, and GraphQL queries
 are adapted from PyBikes (https://github.com/eskerda/pybikes), baseline revision
-b8681d2344d2ccc61d7b99b089a8cdba167a169e, licensed under AGPL-3.0.
+70e867d97218ed2542da651130cce327eeed1b6a, licensed under AGPL-3.0.
 
 Original work copyright Lluis Esquerda, Eduardo Mucelli Rezende Oliveira,
 Martín González Gómez, and the contributors credited in the upstream source.

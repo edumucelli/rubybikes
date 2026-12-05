@@ -17,7 +17,7 @@ class NativeFactoryTest < Minitest::Test
     assert_equal 86, @factory.providers.size
     assert_equal 53, @factory.catalog.map { |row| row['meta']['country'] }.uniq.size
     assert_equal 'ruby', @factory.engine_info.fetch('implementation')
-    assert_equal 'b8681d2344d2ccc61d7b99b089a8cdba167a169e', @factory.engine_info.fetch('revision')
+    assert_equal '70e867d97218ed2542da651130cce327eeed1b6a', @factory.engine_info.fetch('revision')
     keys = { 'bicimad' => { clientid: 'fixture', passkey: 'fixture' }, 'deutschebahn' => { client_id: 'fixture', client_secret: 'fixture' },
              'weelo' => { client_id: 'fixture', client_secret: 'fixture' } }
     @factory.catalog.each do |row|
