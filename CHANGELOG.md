@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-05
+
+- Replace the former Bicloo network in Nantes with Voi's official GBFS feed.
+- Keep return availability unknown at virtual stations when the feed omits dock counts.
+
 ## 0.3.1 — 2026-11-23
 
 - Add the public Bike Estácio station map from Tembici in Belo Horizonte.

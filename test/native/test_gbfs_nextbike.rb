@@ -88,6 +88,33 @@ class NativeGbfsNextbikeTest < Minitest::Test
     assert_equal GBFS_CLIENTS.sort, @specs.select { |item| item['gbfs'] }.map { |item| item['class'] }.sort
   end
 
+  def test_voi_nantes_replaces_bicloo_and_preserves_unknown_virtual_dock_counts
+    feed = 'https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/421/'
+    payloads = JSON.parse(File.read(File.join(__dir__, 'fixtures/gbfs/voi-nantes.json')))
+    feeds = payloads.map do |name, payload|
+      url = "#{feed}#{name}.json"
+      stub_request(:get, url).to_return(json_response(payload))
+      { 'name' => name, 'url' => url }
+    end
+    discovery = stub_request(:get, "#{feed}gbfs.json").to_return(json_response({ 'data' => { 'fr' => { 'feeds' => feeds } } }))
+
+    RubyBikes.open do |factory|
+      assert_raises(RubyBikes::NoSystemFoundError) { factory.get('bicloo') }
+      system = factory.get('voi-nantes')
+      system.update
+
+      assert_equal %w[gbfs Nantes FR], [system.provider, *system.meta.values_at('city', 'country')]
+      assert_requested discovery
+      assert_equal 1, system.stations.size
+      station = system.stations.first
+
+      assert_equal ['Centre', 47.22, -1.55, 3], [station.name, station.latitude, station.longitude, station.bikes]
+      assert_nil station.free
+      assert_equal [true, true, true, 3, '2026-12-05T20:30:59Z'], station.extra.values_at('virtual', 'renting', 'returning', 'ebikes', 'last_updated')
+      assert_equal ['ebike'], system.vehicles.map(&:kind)
+    end
+  end
+
   def test_gbfs_three_uses_direct_feeds_vehicle_counts_and_vehicle_ids
     @status.delete('num_bikes_available')
     @status['num_vehicles_available'] = '4'

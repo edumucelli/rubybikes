@@ -2,7 +2,7 @@
 
 Public checks recorded on **2026-11-04 and 2026-11-05 (UTC)**. RubyBikes implements the **85 concrete clients**
 and preserves the **815 predefined networks** from PyBikes baseline
-[`b8681d2344d2ccc61d7b99b089a8cdba167a169e`](https://github.com/eskerda/pybikes/commit/b8681d2344d2ccc61d7b99b089a8cdba167a169e).
+[`70e867d97218ed2542da651130cce327eeed1b6a`](https://github.com/eskerda/pybikes/commit/70e867d97218ed2542da651130cce327eeed1b6a).
 The upstream snapshot and attribution are included in the gem's `data/` directory.
 
 The native catalog also includes `tembici-belo-horizonte`. The
@@ -10,6 +10,14 @@ The native catalog also includes `tembici-belo-horizonte`. The
 published 49 locations when checked on November 23, 2026. The public map
 provides station numbers, names and coordinates. Bike counts, free docks and
 report timestamps are unknown.
+
+On December 5, 2026, the [Voi Nantes feed](https://transport.data.gouv.fr/datasets/gbfs-nantes)
+published 458 virtual station records. The status feed includes bicycle counts
+and operator timestamps. Return dock counts are omitted and remain unknown.
+The upstream catalog replaces `bicloo` with `voi-nantes` as
+[Nantes Métropole transitions to Voi](https://metropole.nantes.fr/actualites/velos-en-libre-service-voi-comment-ca-marche).
+The former Cyclocity endpoint still published a mix of open and closed station
+reports on December 5, during the final rollout phase that began on December 3.
 
 ## What provider coverage means
 
